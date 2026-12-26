@@ -7,7 +7,7 @@ checks.
 
 | Folder | Result | Status |
 |---|---|---|
-| [p2_cut_b](p2_cut_b/p2_cut_b.md) | The last weight-one block of the 259-gate SUM_63 circuit over B2, taken as a relation, needs 12 gates. It gives no bound for SUM itself. | Every proof was checked when it was produced. Most were not kept. 13 retained size-11 proofs were checked again. Not peer reviewed. |
+| [p2_cut_b](p2_cut_b/p2_cut_b.md) | The last weight-one block of the 259-gate SUM_63 circuit over B2, taken as a relation, needs 12 gates. It gives no bound for SUM itself. | Every proof was checked when it was produced. Through `p2-proofs-11-part4`, the [releases](https://github.com/kazooie64/circuit-lower-bounds/releases) hold proofs for sizes 0 to 10 (all 284 cases) and for 486 of the 1,699 size-11 cases. The other size-11 cases have a run record and no released proof. Not peer reviewed. |
 
 These are computer-assisted results and none is peer reviewed. Each write-up
 says what was checked and what was not. Corrections are welcome: please open

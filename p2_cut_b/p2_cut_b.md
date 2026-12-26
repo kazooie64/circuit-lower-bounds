@@ -146,16 +146,46 @@ bytes including the header and final LF.
 
 | Cases | Historical proof route | Evidence here |
 |---|---|---|
-| 284 at 0–10, 826 at 11 | PySAT CaDiCaL 1.9.5, binary DRAT, drat-trim | recorded UNSAT_PROVED and checker exit 0; 13 re-checked, see below; one sample above |
+| 284 at 0–10, 826 at 11 | PySAT CaDiCaL 1.9.5, binary DRAT, drat-trim | recorded UNSAT_PROVED and checker exit 0; released proofs for 770 of these cases through `p2-proofs-11-part4`, see below; 13 more re-checked; one sample above |
 | 873 at 11 | CaDiCaL 3.1.0, streamed binary LRAT, lrat_isa | accepted stream result and stream digest, no stored stream |
 
-These are records of the original runs. The package does not include a
-proof archive, and most proofs were not kept. Each DRAT record holds the
+These are records of the original runs. The folder does not include a
+proof archive. The public proof archives are linked below. Each DRAT record holds the
 checker's exit status and the proof size. A run accepted a proof only on
 exit 0 with exactly one `s VERIFIED` line, but that line is not stored in
 the record. Each LRAT record holds the digest of the streamed proof.
 
-Thirteen size-11 DRAT proofs are still held: cases 0000, 0001, 0009, 0073,
+### Released proof files
+
+Through `p2-proofs-11-part4`, the
+[releases](https://github.com/kazooie64/circuit-lower-bounds/releases)
+hold binary DRAT proofs for 770 of the 1,983 cases: all 284 at sizes 0 to
+10, and 486 of the 1,699 at size 11. Sizes 0 to 10 are complete. Size 11
+is not, so the released files alone do not establish the bound.
+
+| Release | Cases |
+|---|---|
+| `p2-proofs-0-10` | 284, sizes 0 to 10, the proofs kept from the original runs |
+| `p2-proofs-11-part1` to `p2-proofs-11-part4` | 327, 87, 55 and 17 at size 11, solved again with the proof kept |
+
+Every released proof was checked again with drat-trim against the formula
+rebuilt by this package before it was published. Each release has a
+manifest with the formula and proof digests, and a script that checks
+the downloaded files against it.
+
+The other 1,213 size-11 cases have no released proof:
+
+| Cases | Which |
+|---|---|
+| 873 | first checked through an LRAT stream that was not stored |
+| 208 | other numbered DRAT cases with a recorded proof over 1 GB, excluding the 13 retained |
+| 118 | other numbered DRAT cases with a recorded proof of at most 1 GB |
+| 13 | DRAT proof retained, see below |
+| 1 | the rest case, DRAT |
+
+### Thirteen kept size-11 proofs
+
+Thirteen size-11 DRAT proofs are kept outside the releases: cases 0000, 0001, 0009, 0073,
 0079, 1363, 1364, 1423, 1424, 1503, 1504, 1549 and 1551. Ten were kept in
 the folders of the original runs. The proofs for 0009, 0073 and 0079 come
 from separate later replays of those cases. Each of the 13 has the proof
@@ -173,8 +203,8 @@ empty error stream, unchanged inputs and every other line required to be
 a drat-trim status line or that exact notice. All 13 pass.
 `data/rechecks_size11.json` lists the formula, proof and checker digests.
 
-A case without a retained proof has to be solved again to be checked
-again. Regeneration can produce different proof bytes.
+A case without a released or kept proof has to be solved again to be
+checked again. Regeneration can produce different proof bytes.
 
 To reproduce a case independently, use `emit`, check its digest against
 the row, run a proof-producing SAT solver on that exact DIMACS and check
